@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobiles - ElectroMart</title>
+  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.3,3/firebase-auth.j"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-database.js"></script>
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+  <header>
+    <div class="logo">ElectroMart</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="laptop.html">Laptops</a>
+      <a href="mobile.html">Mobiles</a>
+      <a href="audio.html">Audio</a>
+      <a href="appliances.html">Appliances</a>
+      <a href="cameras.html">Cameras</a>
+    </nav>
+       <div class="controls">
+      <div class="search" role="search" aria-label="Search products">
+        <input id="searchInput" type="text" placeholder="Search products, brands, categories..." aria-label="Search" />
+        <button id="searchBtn">Search</button>
+      </div>
+
+      <div class="cart" onclick="openCart()" title="View cart">
+        🛒 Cart <span class="count" id="cartCount">0</span>
+      </div>
+    </div>
+  </header>
+
+
+  <section class="banner">Mobiles Collection</section>
+
+  <section class="intro">
+    <p>Browse the latest smartphones from top brands. Whether you're into photography, gaming, or productivity, ElectroMart has the perfect mobile phone to suit your lifestyle.</p>
+  </section>
+
+
+<!-- ========== Featured / Trending Products ========== -->
+  <section class="section" id="products">
+    <h2>Featured Products</h2>
+    <div class="products-grid" id="featuredGrid">
+      <div class="card">
+        <img src="https://cdn.shopify.com/s/files/1/0653/9958/7054/files/Nothing_Phone_3a_Series_600x600.png?v=1737487907">
+        <h3>Nothing Phone 3A</h3>
+        <div class="price">Rs.152,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Nothing Phone 3A', 152999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsQQDVbQWKH_s0_gdnp3GTCmeinuj0yltZPA&s">
+        <h3>OnePlus Nord 5</h3>
+        <div class="price">Rs. 121,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('OnePlus Nord 5', 121999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://g-mart.pk/wp-content/uploads/vivo-X300-Pro.jpg">
+        <h3>Vivo X300 Pro</h3>
+        <div class="price">Rs. 349,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy(' Vivo X300 Pro', 349999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT48ddfHBrBPKY6KdlRpYMr8T1JdF-_gFuFpA&s">
+        <h3>Samsung Galaxy A15</h3>
+        <div class="price">Rs. 36,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Honor GT Pro', 36999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-PjCns7xMxUF_lugo0GzUWHeoXOUaYTMkyw&s">
+        <h3>Honor X70i</h3>
+        <div class="price">Rs. 69,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Honor X70i ', 69999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEZI_cVz0FUrhraM-uWWUhPEutw44qVbzxBA&s">
+        <h3>iPhone 17 Pro</h3>
+        <div class="price">Rs. 464,431</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Apple iPhone 17 Pro', 464431)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://mns.com.pk/wp-content/uploads/2024/07/Samsung-Galaxy-A15-Qmart-4.webp">
+        <h3>Samsung Galaxy A15</h3>
+        <div class="price">Rs.52,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Samsung Galaxy A15',52999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.priceoye.pk/camon-40-premier-5g-pakistan-priceoye-udfep-270x270.webp">
+        <h3>Tecno Camon 40 Premier</h3>
+        <div class="price">Rs. 119,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Tecno Camon 40 premier', 119999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://g-mart.pk/wp-content/uploads/Honor-X70i-5G-438x593.jpg">
+        <h3>Honor X70i</h3>
+        <div class="price">Rs. 69,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Honor X70i', 69999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://static3.webx.pk/files/78721/Images/Thumbnails-Large/asus-vivobook-s-14-k5406sa-pp075w-core-ultra-821-0-050625041-78721-0-230725123517853.webp">
+        <h3>Realme 15</h3>
+        <div class="price">Rs. 113,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Realme 15', 113999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSatPsB9oVqUvbEjE6gSvKkv2oPjbvFGx_U_g&s">
+        <h3>Realme Note 70</h3>
+        <div class="price">Rs. 32,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Realme Note 70', 32999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://mobilo.pk/wp-content/uploads/2024/06/Infinix-Note-40-Pro-GREEN-600x600-1.jpg.webp">
+        <h3>Infinix Note 40</h3>
+        <div class="price">Rs. 54,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Infinix Note 40', 54999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://www.whatamobile.com.pk/wp-content/uploads/2024/06/Untitled6-2.png">
+        <h3>Oppo A18</h3>
+        <div class="price">Rs. 32,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Oppo A18', 32999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://alltech.pk/wp-content/uploads/2025/09/1-1.jpg">
+        <h3>Realme Note 70</h3>
+        <div class="price">Rs. 32,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Realme Note 70', 32999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRODd04h_7kD4ZIUGWZCTDFaPunwbX1kwdTPw&s">
+        <h3>Oppo Reno 11 F</h3>
+        <div class="price">Rs. 79,999</div>
+        <div class="actions"><button class="btn-buy" onclick="saveOrder()" onclick="openBuy('Oppo Reno 11 F', 79999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQa-C2vJZxbbeYg14vanFMzbjeOAW-CosfWaQ&s">
+        <h3>Xiaomi 17 Pro</h3>
+        <div class="price">Rs. 389,999</div>
+        <div class="actions"><button class="btn-buy" onclick="saveOrder()" onclick="openBuy('Xiaomi 17 Pro', 389999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnn1inFRCIqVfdpFgkZOK553fBw06q38AdMA&s">
+        <h3>Tecno Spark 40</h3>
+        <div class="price">Rs. 32,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Tecno Spark 40',32999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMH5W-Y4Zoewl8fu8XeERWNfZu3jRFq0pCfg&s">
+        <h3>Tecno Spark 40 Pro Plus</h3>
+        <div class="price">Rs. 59,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Tecno Spark 40 Pro Plus',59999 )">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://www.pakmobizone.pk/wp-content/uploads/2024/06/Oppo-Reno12-5G-Astro-Silver-6.jpg">
+        <h3>oppo reno 12 5g astro silver 512gb</h3>
+        <div class="price">Rs.159,999 </div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('oppo reno 12 5g astro silver 512gb', 159999 )">Buy Now</button></div>
+      </div>
+    </div>
+  </section>
+   <!-- ========== Buy Modal ========== -->
+  <div class="modal" id="buyModal" aria-hidden="true">
+    <div class="box" role="dialog" aria-modal="true">
+      <h3 id="buyTitle">Buy Product</h3>
+      <div id="buyInfo" style="opacity:.9;">Product — Rs. 0</div>
+      <div class="row" style="margin-top:12px;">
+        <input id="buyerName" placeholder="Your name" />
+        <input id="buyerPhone" placeholder="Phone or email" />
+      </div>
+      <div style="margin-top:12px;text-align:right;">
+        <button onclick="confirmBuy()" style="background:#0f2b46;color:#fff;padding:10px 14px;border-radius:8px;border:0;cursor:pointer;">Confirm & Pay</button>
+        <button onclick="closeBuy()" style="margin-left:8px;padding:10px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== Cart Modal ========== -->
+  <div class="modal" id="cartModal" aria-hidden="true">
+    <div class="box">
+      <h3>Your Cart</h3>
+      <div id="cartList" style="max-height:260px; overflow:auto; margin-top:12px;"></div>
+      <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center;">
+        <strong>Total: Rs. <span id="cartTotal">0</span></strong>
+        <div>
+          <button onclick="checkout()" style="background:#ff7a45;color:#fff;padding:8px 12px;border-radius:8px;border:0;cursor:pointer;">Checkout</button>
+          <button onclick="closeCart()" style="margin-left:8px;padding:8px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div>
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a>
+      <a href="laptops.html">Laptops</a>
+      <a href="mobiles.html">Mobiles</a>
+    </div>
+    <div>
+      <h3>Customer Service</h3>
+      <a href="#">Contact Us</a>
+      <a href="#">Shipping Policy</a>
+      <a href="#">Return Policy</a>
+      <a href="#">FAQ</a>
+    </div>
+    <div>
+      <h3>Follow Us</h3>
+      <a href="#">Facebook</a>
+      <a href="#">Instagram</a>
+      <a href="#">Twitter</a>
+      <a href="#">YouTube</a>
+    </div>
+  </footer>
+
+  <script src="mobile.js"></script>
+</body>
+</html>

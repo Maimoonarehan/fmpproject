@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ElectroMart — Electronics Store</title>
+  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.3,3/firebase-auth.j"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-database.js"></script>
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+  <!-- ========== Header / Navbar ========== -->
+  <header class="top">
+    <div class="brand">
+      <div class="logo">EM</div>
+      <div>
+        <div style="font-weight:800;font-size:18px;">ElectroMart</div>
+        <div style="font-size:12px;color:#d0e7f6;margin-top:2px;">Best deals on electronics</div>
+      </div>
+    </div>
+
+    <nav class="main" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="laptop.html">Laptops</a>
+      <a href="mobile.html">Mobiles</a>
+      <a href="audio.html">Audio</a>
+      <a href="appliances.html">Appliances</a>
+      <a href="cameras.html">Cameras</a>
+    </nav>
+
+    <div class="controls">
+      <div class="search" role="search" aria-label="Search products">
+        <input id="searchInput" type="text" placeholder="Search products, brands, categories..." aria-label="Search" />
+        <button id="searchBtn">Search</button>
+      </div>
+
+      <div class="cart" onclick="openCart()" title="View cart">
+        🛒 Cart <span class="count" id="cartCount">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== Hero Banner ========== -->
+  <section class="hero" role="banner">
+    <div class="overlay"></div>
+    <div class="content">
+      <h1>Huge Electronics Sale — Up to 50% OFF</h1>
+      <p>New arrivals in smartphones, laptops & home appliances. Free shipping on orders over $100.</p>
+      <div class="cta" onclick="scrollToSection('products')">Shop Featured</div>
+    </div>
+  </section>
+
+  <!-- ========== Product Slider ========== -->
+  <div class="slider-wrap section" aria-label="Featured promotions">
+    <div class="slider">
+      <div class="slides" id="slides">
+        <div class="slide"><img src="https://d2liqplnt17rh6.cloudfront.net/coverImages/electronicitems_ea82a75b-0b88-40f9-92db-e61a45a9822f-212.jpeg"></div>
+        <div class="slide"><img src="https://afzalcorp.com.pk/wp-content/uploads/2025/04/Best-Electronics-Stores-in-Pakistan.jpg"></div>
+        <div class="slide"><img src="https://2.imimg.com/data2/UP/MK/MY-3812101/electronics.jpg"></div>
+      </div>
+      <button class="slider-btn left" id="prevBtn">&#10094;</button>
+      <button class="slider-btn right" id="nextBtn">&#10095;</button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <!-- ========== Featured / Trending Products ========== -->
+  <section class="section" id="products">
+    <h2>Featured Products</h2>
+    <div class="products-grid" id="featuredGrid">
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHqOtnWTQA9XS7VtK_OtAtaJGHPmXWK9EXlQ&s">
+        <h3>Audionic Airbud 600 — Wireless TWS Earbuds</h3>
+        <div class="price">Rs. 4,299</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Audionic Airbud 600 — Wireless TWS Earbuds', 4299)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://ronin.pk/cdn/shop/files/3_fc388128-087b-45e1-85b5-c9cf6f70c010.webp?v=1759323061&width=600">
+        <h3>Ronin R-7095 Reactor X Gaming Earbud</h3>
+        <div class="price">Rs. 6,889</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Ronin R-7095 Reactor X Gaming Earbud', 6889)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNbGc_uevJKHcM-aVOGj1J1kpMd6ty4xPLBQ&s">
+        <h3>Space Air Wireless Earbuds AR-680</h3>
+        <div class="price">Rs. 2,565</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Space Air Wireless Earbuds AR-680', 2565)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-z2FRJr7qLhAR7LxXjHx0k2LJL6bmYKpjaA&s">
+        <h3>Audionic Airbud 690 Ion Earbuds</h3>
+        <div class="price">Rs. 3,799</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Audionic Airbud 690 Ion Earbuds', 3799)">Buy Now</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Buy Modal ========== -->
+  <div class="modal" id="buyModal" aria-hidden="true">
+    <div class="box" role="dialog" aria-modal="true">
+      <h3 id="buyTitle">Buy Product</h3>
+      <div id="buyInfo" style="opacity:.9;">Product — Rs. 0</div>
+      <div class="row" style="margin-top:12px;">
+        <input id="buyerName" placeholder="Your name" />
+        <input id="buyerPhone" placeholder="Phone or email" />
+      </div>
+      <div style="margin-top:12px;text-align:right;">
+        <button onclick="confirmBuy()" style="background:#0f2b46;color:#fff;padding:10px 14px;border-radius:8px;border:0;cursor:pointer;">Confirm & Pay</button>
+        <button onclick="closeBuy()" style="margin-left:8px;padding:10px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== Cart Modal ========== -->
+  <div class="modal" id="cartModal" aria-hidden="true">
+    <div class="box">
+      <h3>Your Cart</h3>
+      <div id="cartList" style="max-height:260px; overflow:auto; margin-top:12px;"></div>
+      <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center;">
+        <strong>Total: Rs. <span id="cartTotal">0</span></strong>
+        <div>
+          <button onclick="checkout()" style="background:#ff7a45;color:#fff;padding:8px 12px;border-radius:8px;border:0;cursor:pointer;">Checkout</button>
+          <button onclick="closeCart()" style="margin-left:8px;padding:8px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- ========== Categories ========== -->
+  <section class="section">
+    <h2>Shop by Category</h2>
+    <div class="cats" role="list">
+      <a class="cat-item" href="laptop.html"><img src="https://cdn.thewirecutter.com/wp-content/media/2024/07/laptopstopicpage-2048px-3685-3x2-1.jpg?auto=webp&quality=75&crop=3:2&width=1024" alt="Laptops"><div style="font-weight:700;margin-top:6px;">Laptops</div></a>
+      <a class="cat-item" href="mobile.html"><img src="https://gnnhd.tv/_next/image?url=https%3A%2F%2Fgnnhd.tv%3A8000%2Fmedia%2F101671%2FBest-smartphone-2.webp&w=3840&q=75" alt="Mobiles"><div style="font-weight:700;margin-top:6px;">Mobiles</div></a>
+      <a class="cat-item" href="audio.html"><img src="https://m.media-amazon.com/images/I/51wX29mfy7L._UF350,350_QL80_.jpg" alt="Audio"><div style="font-weight:700;margin-top:6px;">Audio</div></a>
+      <a class="cat-item" href="appliances.html"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQF-knOH3Dht8eD0gR9mADO_Re2EGUHg_5iOA&s" alt="Appliances"><div style="font-weight:700;margin-top:6px;">Appliances</div></a>
+      <a class="cat-item" href="cameras.html"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhG_EwjqLwzpjSly-neJAuAOzj2tFFlMRTjg&s" alt="Cameras"><div style="font-weight:700;margin-top:6px;">Cameras</div></a>
+    </div>
+  </section>
+
+  <!-- ========== About + Why Choose Us ========== -->
+  <section class="about section" aria-labelledby="about-title">
+    <div class="text">
+      <h2 id="about-title">About Electronics & ElectroMart</h2>
+      <p>
+        Electronics have transformed the way we live — from powerful laptops that help us work and create, to smart phones that keep us connected, to appliances that make home life easier.
+        At <strong>ElectroMart</strong> we curate top-quality electronics from trusted brands, provide honest prices and fast delivery so you get the best shopping experience.
+      </p>
+
+      <div class="why" aria-label="Why shop with us">
+        <div class="item"><strong>Best Prices</strong><div style="opacity:.8;margin-top:6px;">Competitive pricing & daily deals</div></div>
+        <div class="item"><strong>Trusted Brands</strong><div style="opacity:.8;margin-top:6px;">Genuine products & warranty</div></div>
+        <div class="item"><strong>Fast Delivery</strong><div style="opacity:.8;margin-top:6px;">Delivered to your door quickly</div></div>
+        <div class="item"><strong>Easy Returns</strong><div style="opacity:.8;margin-top:6px;">Hassle-free returns & support</div></div>
+      </div>
+    </div>
+    <div class="image">
+      <img src="https://media.istockphoto.com/id/518854044/vector/sales-concept.jpg?s=612x612&w=0&k=20&c=43sACE6m7-9UnVwunSvKN_1TFIBelnf8E7Kg1M27yBI=" alt="About Electronics">
+    </div>
+  </section>
+
+  <!-- ========== Brands ---------- -->
+  <section class="section">
+    <h2>Top Brands</h2>
+    <div class="brands">
+      <div class="brand-logo"><img src="https://www.arcelikglobal.com/media/0nuh1qpr/dawlance_logo.png" alt="Dawlance"></div>
+      <div class="brand-logo"><img src="https://images.seeklogo.com/logo-png/6/1/haier-logo-png_seeklogo-64685.png" alt="Haier"></div>
+      <div class="brand-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8d/LG_logo_%282014%29.svg" alt="LG"></div>
+      <div class="brand-logo"><img src="https://1000logos.net/wp-content/uploads/2017/06/Samsung-Logo-1993.png" alt="Samsung"></div>
+      <div class="brand-logo"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6yXSpBhtynffsz0xxUJ-aIVbd2_Iwopmxaw&s" alt="PEL"></div>
+      <div class="brand-logo"><img src="https://1000logos.net/wp-content/uploads/2017/04/Panasonic-logo.jpg" alt="Panasonic"></div> 
+    </div>
+  </section>
+
+  <!-- ========== Blog / News ---------- -->
+  <section class="section">
+    <h2>Latest from our Tech Blog</h2>
+    <div class="blog-grid">
+      <article class="blog"><img src="https://media.wired.com/photos/68d788ab880360e71157d86c/3:2/w_2560%2Cc_limit/The%2520Ultimate%2520Quest-%2520How%2520to%2520Choose%2520the%2520Right%2520Gaming%2520Laptop.png" style="width:100%;border-radius:8px;"><h3>How to choose the right laptop in 2025</h3><p style="opacity:.8;">A quick guide to pick the best laptop for work, study or gaming.</p></article>
+      <article class="blog"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKYngo3EeIt3GsqWNFYyx6RIZYxzqjuk1AXQ&s"><h3>Top 10 smartphone cameras</h3><p style="opacity:.8;">See which phones deliver the best photos this year.</p></article>
+      <article class="blog"><img src="https://cdn.thewirecutter.com/wp-content/media/2024/06/smart-speaker-2048px-1742-2x1-1.jpg?width=2048&quality=75&crop=2:1&auto=webp" style="width:100%;border-radius:8px;"><h3>Smart home devices you need</h3><p style="opacity:.8;">Make your home smarter with these easy picks.</p></article>
+    </div>
+  </section>
+
+  <!-- ========== Contact (map + form) ---------- -->
+   <section class="contact">
+    <h2>Get In Touch</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Your Message"></textarea>
+      <button class="submit" onclick="savadata()">Send Message</button>
+    </form>
+  </section>
+
+
+
+
+  <!-- ========== Large Footer ========== -->
+  <footer class="big" role="contentinfo">
+    <div class="cols">
+      <div>
+        <h4>About ElectroMart</h4>
+        <p style="color:#cfe6f5;">ElectroMart is a family-owned electronics store offering authentic products from global brands. We focus on quality, price and quick delivery.</p>
+        <div style="margin-top:12px;">
+          <strong>Follow us</strong>
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <a href="#" style="color:#fff;background:#0f334b;padding:8px;border-radius:8px;">Facebook</a>
+            <a href="#" style="color:#fff;background:#0f334b;padding:8px;border-radius:8px;">Instagram</a>
+            <a href="#" style="color:#fff;background:#0f334b;padding:8px;border-radius:8px;">YouTube</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="laptop.html">Laptops</a></li>
+          <li><a href="mobile.html">Mobiles</a></li>
+          <li><a href="audio.html">Audio</a></li>
+          <li><a href="gaming.html">Gaming</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Customer Service</h4>
+        <ul>
+          <li>Help Center</li>
+          <li>Shipping & Returns</li>
+          <li>Warranty & Repairs</li>
+          <li>Track Order</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Download App</h4>
+        <div class="app-badges">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRADkLw38AGNO3KB-MrTfa1YjaXddi7J-eN7Q&se" alt="app store">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/1200px-Google_%22G%22_logo.svg.png" alt="google play">
+        </div>
+        <h4 style="margin-top:14px;">Payment Methods</h4>
+        <div class="payments">
+          <img src="https://images.seeklogo.com/logo-png/61/2/jazz-cash-new-logo-png_seeklogo-613046.png" alt="JazzCash">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQY5o995NZOd7RBuf_3LEVFjN4-pG8dsx2DVg&s" alt="easypaisa">
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:18px;color:#9bbad2;">© 2025 ElectroMart. All rights reserved.</div>
+  </footer>
+
+  <!-- ========== Buy Modal ========== -->
+  <div class="modal" id="buyModal" aria-hidden="true">
+    <div class="box" role="dialog" aria-modal="true" aria-labelledby="buyTitle">
+      <h3 id="buyTitle">Buy Product</h3>
+      <div id="buyInfo" style="opacity:.9;">Product — $0</div>
+      <div class="row" style="margin-top:12px;">
+        <input id="buyerName" placeholder="Your name" />
+        <input id="buyerPhone" placeholder="Phone or email" />
+      </div>
+      <div style="margin-top:12px;text-align:right;">
+        <button onclick="confirmBuy()" style="background:#0f2b46;color:#fff;padding:10px 14px;border-radius:8px;border:0;cursor:pointer;">Confirm & Pay</button>
+        <button onclick="closeBuy()" style="margin-left:8px;padding:10px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== Simple Cart modal (demo) ========== -->
+  <div class="modal" id="cartModal" aria-hidden="true">
+    <div class="box">
+      <h3>Your Cart</h3>
+      <div id="cartList" style="max-height:260px; overflow:auto; margin-top:12px;"></div>
+      <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center;">
+        <strong>Total: $<span id="cartTotal">0</span></strong>
+        <div>
+          <button onclick="checkout()" style="background:#ff7a45;color:#fff;padding:8px 12px;border-radius:8px;border:0;cursor:pointer;">Checkout</button>
+          <button onclick="closeCart()" style="margin-left:8px;padding:8px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== Scripts (slider, buy modal, countdown, reviews auto-scroll) ========== -->
+  <script src="home.js"></script>
+</body>
+</html>

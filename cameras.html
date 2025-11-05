@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laptops - ElectroMart</title>
+  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.3,3/firebase-auth.j"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-database.js"></script>
+  <link rel="stylesheet" href="camera.css">
+</head>
+<body>
+  <header>
+    <div class="logo">ElectroMart</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="laptop.html">Laptops</a>
+      <a href="mobile.html">Mobiles</a>
+      <a href="audio.html">Audio</a>
+      <a href="appliances.html">Appliances</a>
+      <a href="cameras.html">Cameras</a>
+    </nav>
+    <div class="controls">
+      <div class="search" role="search" aria-label="Search products">
+        <input id="searchInput" type="text" placeholder="Search products, brands, categories..." aria-label="Search" />
+        <button id="searchBtn">Search</button>
+      </div>
+
+      <!-- 🛒 Cart Modal -->
+   <div class="cart" onclick="openCart()" title="View cart" style="cursor:pointer;">
+  🛒 Cart <span class="count" id="cartCount">0</span>
+</div>
+    
+<div id="cartModal" class="modal" aria-hidden="true">
+  <div class="modal-content">
+    <h3>Your Cart</h3>
+    <div id="cartList" class="cart-items"></div>
+    <hr>
+    <h4>Total: Rs. <span id="cartTotal">0</span></h4>
+    <div class="modal-buttons">
+      <button onclick="checkout()">Checkout</button>
+      <button onclick="closeCart()">Close</button>
+    </div>
+  </div>
+</div>
+
+    </div>
+  </header>
+
+  <section class="banner">Camera Collection</section>
+
+  <section class="intro">
+    <p>Browse the latest smartphones from top brands. Whether you're into photography, gaming, or productivity, ElectroMart has the perfect mobile phone to suit your lifestyle.</p>
+  </section>
+
+
+<!-- ========== Featured / Trending Products ========== -->
+  <section class="section" id="products">
+    <h2>Featured Products</h2>
+    <div class="products-grid" id="featuredGrid">
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaUDr8wAZ4sbt1b62IXa2M5ygbpNgWDRvPBA&s">
+        <h3>Canon EOS 3000D (18‑55mm kit)</h3>
+        <div class="price">Rs. 109,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Canon EOS 3000D (18‑55mm kit)', 109999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://www.digimaxpakistan.com/cdn/shop/products/images_96.jpg?v=1679533483">
+        <h3>Canon EOS 1500D (18‑55mm kit)</h3>
+        <div class="price">Rs. 119,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Canon EOS 1500D (18‑55mm kit)/', 119999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://www.ishopping.pk/media/catalog/product/cache/3a49a2538e3c829ece5f3a126345e3f6/c/a/canon_eos_1200d_dslr_camera_with_ef-s_18-55mm_is_iii_lens_2.webp">
+        <h3>Canon EOS 1200D (18‑55mm kit)<h3>
+        <div class="price">Rs. 51,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy(' Canon EOS 1200D (18‑55mm kit)', 51999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8pgK4bX2uVXyQ60ep57FKddeMzexoi_b8gA&s">
+        <h3>Canon EOS 6D Mark II (body only)</h3>
+        <div class="price">Rs. 280,000</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Canon EOS 6D Mark II (body only)', 280000)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://fotocrown.com/wp-content/uploads/2023/08/1-146.jpg">
+        <h3>Canon EOS 4000D (18‑55mm kit)</h3>
+        <div class="price">Rs. 319,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Canon EOS 4000D (18‑55mm kit) ', 319999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSq5rlygBCX8VLLnwS_izqBN4rIwmUhiTh-gw&s">
+        <h3>Nikon D5300 (18‑55mm kit)</h3>
+        <div class="price">Rs. 79,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Nikon D5300 (18‑55mm kit)', 79999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNttjQX7_hzwgQ1-Da8Po8QYYaKjmXFg1Ywg&s">
+        <h3>Nikon D5200 (18‑55mm kit)</h3>
+        <div class="price">Rs.46,000</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Nikon D5200 (18‑55mm kit)', 46000)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxoaF2DDMHVKnh0Z3adLNGGMw5VXd8WagHjg&s">
+        <h3>Nikon Z30 (Mirrorless with 16-50mm Lens)</h3>
+        <div class="price">Rs. 519,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Nikon Z30 (Mirrorless with 16-50mm Lens)', 519999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBLOlXoVYaxOrni1nlC5gW4Ftx_lZT9MR7Yw&s">
+        <h3>Canon EOS 800D</h3>
+        <div class="price">Rs. 85,000</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Canon EOS 800D', 85000)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQfC4C0wWjLKT0S-gFertDXwvN8Mdw9GCXqQ&s">
+        <h3>Nikon D5600<h3>
+        <div class="price">Rs. 90,000</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy(' Nikon D5600', 90000)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://fotocrown.com/wp-content/uploads/2023/10/2-85.jpg">
+        <h3>Canon EOS Rebel T7 (18‑55mm)</h3>
+        <div class="price">Rs. 216,317</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Canon EOS Rebel T7 (18‑55mm)', 216317)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRufiNb6Hu0SgsiewNRoloKvzw9fpAJdBQx-g&s">
+        <h3>Canon EOS RP Full-Frame Mirrorless, Body Only</h3>
+        <div class="price">Rs.170,000</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Canon EOS RP (Full-Frame Mirrorless, Body Only)', 170000)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn7Zb4e8p_y0mPfYDTL8MlVKhQKe8d4lwQwg&s">
+        <h3>Nikon Z5 (Mirrorless with 28mm f/2.8 Lens)</h3>
+        <div class="price">Rs. 1,350,880</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Nikon Z5 (Mirrorless with 28mm f/2.8 Lens)', 1350880)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTomQDYKtRNgmE05tWJJnenNZ2T5d7IrYGMtQ&s">
+        <h3>Nikon Z fc (Mirrorless with 28mm Lens)</h3>
+        <div class="price">Rs. 339,360</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Nikon Z fc (Mirrorless with 28mm Lens)', 339360)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://www.sony.com/image/c6f25f1c51280db7def0106548256ccd?fmt=pjpeg&wid=330&bgcolor=FFFFFF&bgc=FFFFFF">
+        <h3>Sony CyberShot 4K (DSC-WX800)</h3>
+        <div class="price">Rs. 78,250</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Sony CyberShot 4K (DSC-WX800)', 78250)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRobJa90pOrAeuIHh3WZAQjHfkG6EsJHk-s3Q&s">
+        <h3>Panasonic LUMIX S1R Kit (Full-Frame, 24-105mm Lens)<h3>
+        <div class="price">Rs. 952,799</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Panasonic LUMIX S1R Kit (Full-Frame, 24-105mm Lens)', 952799)">Buy Now</button></div>
+      </div>
+
+    <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREbGuo-0O40dAlLeaQMLHwTs4F4RdQmOgz2A&s">
+        <h3>Canon EOS 200D (DSLR with 18-55mm Kit)</h3>
+        <div class="price">Rs. 87,900</div>
+        <div class="actions"><button class="btn-buy" onclick="savaOrder()" onclick="openBuy('Canon EOS 200D (DSLR with 18-55mm Kit)', 87900)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJKgwC77zC-nISVVcAJ0M1oPyS2ly2RbP5xw&s">
+        <h3>Pentax Compact Efina (Digital Compact)</h3>
+        <div class="price">Rs. 7,499</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Pentax Compact Efina (Digital Compact)', 7,499)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://bnwcollections.com/uploads/products/1672999629canon-eos-r6-mirrorless-digital-camera-body-only-price-in-pakistan-img1-800x800-0-_49_11zon.webp">
+        <h3>Canon EOS R6 (Mirrorless Full-Frame)</h3>
+        <div class="price">Rs. 625,000</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Canon EOS R6 (Mirrorless Full-Frame)', 625000)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWzpMeH1zrKt_Q3lzNH_SCn2Lo8dhIs-01kA&s">
+        <h3>Canon EOS R (Mirrorless Full-Frame)</h3>
+        <div class="price">Rs. 435,000</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Canon EOS R (Mirrorless Full-Frame)', 435000)">Buy Now</button></div>
+      </div>
+    </div>
+
+
+
+    </div>
+
+  </section>
+<!-- ========== Buy Modal ========== -->
+  <div class="modal" id="buyModal" aria-hidden="true">
+    <div class="box" role="dialog" aria-modal="true">
+      <h3 id="buyTitle">Buy Product</h3>
+      <div id="buyInfo" style="opacity:.9;">Product — Rs. 0</div>
+      <div class="row" style="margin-top:12px;">
+        <input id="buyerName" placeholder="Your name" />
+        <input id="buyerPhone" placeholder="Phone or email" />
+      </div>
+      <div style="margin-top:12px;text-align:right;">
+        <button onclick="confirmBuy()" style="background:#0f2b46;color:#fff;padding:10px 14px;border-radius:8px;border:0;cursor:pointer;">Confirm & Pay</button>
+        <button onclick="closeBuy()" style="margin-left:8px;padding:10px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== Cart Modal ========== -->
+  <div class="modal" id="cartModal" aria-hidden="true">
+    <div class="box">
+      <h3>Your Cart</h3>
+      <div id="cartList" style="max-height:260px; overflow:auto; margin-top:12px;"></div>
+      <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center;">
+        <strong>Total: Rs. <span id="cartTotal">0</span></strong>
+        <div>
+          <button onclick="checkout()" style="background:#ff7a45;color:#fff;padding:8px 12px;border-radius:8px;border:0;cursor:pointer;">Checkout</button>
+          <button onclick="closeCart()" style="margin-left:8px;padding:8px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div>
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a>
+      <a href="laptops.html">Laptops</a>
+      <a href="mobiles.html">Mobiles</a>
+    </div>
+    <div>
+      <h3>Customer Service</h3>
+      <a href="#">Contact Us</a>
+      <a href="#">Shipping Policy</a>
+      <a href="#">Return Policy</a>
+      <a href="#">FAQ</a>
+    </div>
+    <div>
+      <h3>Follow Us</h3>
+      <a href="#">Facebook</a>
+      <a href="#">Instagram</a>
+      <a href="#">Twitter</a>
+      <a href="#">YouTube</a>
+    </div>
+  </footer>
+
+  <script src="camera.js"></script>
+</body>
+</html>

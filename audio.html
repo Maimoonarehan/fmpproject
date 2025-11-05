@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laptops - ElectroMart</title>
+  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.3,3/firebase-auth.j"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-database.js"></script>
+  <link rel="stylesheet" href="audio.css">
+</head>
+<body>
+  <header>
+    <div class="logo">ElectroMart</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="laptop.html">Laptops</a>
+      <a href="mobile.html">Mobiles</a>
+      <a href="audio.html">Audio</a>
+      <a href="appliances.html">Appliances</a>
+      <a href="cameras.html">Cameras</a>
+    </nav>
+    <div class="controls">
+      <div class="search" role="search" aria-label="Search products">
+        <input id="searchInput" type="text" placeholder="Search products, brands, categories..." aria-label="Search" />
+        <button id="searchBtn">Search</button>
+      </div>
+
+      <div class="cart" onclick="openCart()" title="View cart">
+        🛒 Cart <span class="count" id="cartCount">0</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="banner">Audio Collection</section>
+
+  <section class="intro">
+    <p>Discover our wide range of laptops designed for every need — from powerful gaming rigs and sleek ultrabooks to budget-friendly student laptops. Whether you're working, studying, or playing, ElectroMart has the perfect laptop for you.</p>
+  </section>
+
+<!-- ========== Featured / Trending Products ========== -->
+  <section class="section" id="products">
+    <h2>Featured Products</h2>
+    <div class="products-grid" id="featuredGrid">
+      <div class="card">
+        <img src="https://www.ishopping.pk/media/catalog/product/cache/1345853262f2d419a916e648766226c5/a/u/audionic_octane_u_20_portable_2-0_speaker_set.jpg">
+        <h3>Audionic Octane U-20 (2.0 USB Speaker Set)</h3>
+        <div class="price">Rs. 1,400</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Audionic Octane U-20 (2.0 USB Speaker Set)</', 1400.)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="data:image/jpeg;base64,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">
+        <h3>Audionic Octane U-15 (2.0 Speaker)</h3>
+        <div class="price">Rs. 2,698</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('>Audionic Octane U-15 (2.0 Speaker)</', 2698)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://edifier.com.au/cdn/shop/files/3_9496b61b-f72e-4a72-8531-f5e096ccdc57.png?v=1736150949&width=1500">
+        <h3>Edifier R990BT 2.0 Active Multimedia Speaker</h3>
+        <div class="price">Rs .20,599. </div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('difier R990BT 2.0 Active Multimedia Speaker</', 20599)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ83SCb_eojncYynaPO5cLlEwy_iDG5ELI-cQ&s">
+        <h3>T‑Dagger T‑TGS500 2.0 LED Computer Woofer Speaker</h3>
+        <div class="price">Rs. 1,390 9</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Audionic Boss 2 Mobile Speaker', 1390 )">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLoJQdFnVr_W1yMuNuC3_JoJEWvU5o6RZi8g&s">
+        <h3>Genius SP‑HF2.0 1250 2.0 Speaker:</h3>
+        <div class="price">Rs. 5,099</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy(' (Genius SP‑HF2.0 1250 2.0 Speaker:) ', 5099)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEZI_cVz0FUrhraM-uWWUhPEutw44qVbzxBA&s">
+        <h3>Audionic DJ-200 2.0 Channel Bluetooth Speaker<h3>
+        <div class="price">Rs. 20,500.</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Audionic DJ-200 2.0 Channel Bluetooth Speaker', 20500.)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6G1ZtFUlE_xgnARVm4a9sBee1KetgPlcTmA&s">
+        <h3>Audionic Monster MS-220 2.0 Speaker</h3>
+        <div class="price">Rs.247,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Audionic Monster MS-220 2.0 Speaker', 247999.)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMo13lrEpgX4aA9Km8yeDovsslXNFBDFwGwQ&s">
+        <h3>Redragon GS510 Waltz 2.0 Gaming Speaker</h3>
+        <div class="price">Rs. 5,399</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Redragon GS510 Waltz 2.0 Gaming Speaker', 5399)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqCJGQxztlTpFCX5qfMWXto4PAAKKXwt5foA&s">
+        <h3>Audionic Aline‑2 2.0 Speaker:</h3>
+        <div class="price">Rs. 1,679</div>
+        <div class="actions"><button class="btn-buy" onclick="savaOrder()" onclick="openBuy('Audionic Aline‑2 2.0 Speaker', 1679)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ83SCb_eojncYynaPO5cLlEwy_iDG5ELI-cQ&s">
+        <h3>T‑Dagger T‑TGS500 2.0 LED Speaker</h3>
+        <div class="price">Rs. 2,353</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('T‑Dagger T‑TGS500 2.0 LED Speaker', 2353)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1zn4QN1yzLKxNYPuW4mTSHgNR2VBYtjlhjg&s">
+        <h3>Genius SP‑HF2.0 1250 2.0 Speaker</h3>
+        <div class="price">Rs. 5,099</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Genius SP‑HF2.0 1250 2.0 Speaker', 5099)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRgdbz1YI2TV5303yUc6NTC2M5-_vrg1HxIw&s">
+        <h3>Audionic 3 2.0 USB Powered Speaker</h3>
+        <div class="price">Rs. 1,499</div>
+        <div class="actions"><button class="btn-buy" onclick="savaOrder()" onclick="openBuy('Audionic I‑3 2.0 USB Powered Speaker', 1499)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6wpHodYucBvKNQR5vvWE0QnW1_6toKdnokg&s">
+        <h3>Audionic Sound Desire 2.0 Channel Speaker Eco3</h3>
+        <div class="price">Rs.999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Audionic Sound Desire 2.0 Channel Speaker Eco3', 999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTR5ysdXrQ7Qvsae0aARv01qXzS0O6ZhFksbA&s">
+        <h3>Audionic Boss 2 Mobile Speaker 2.0 </h3>
+        <div class="price">Rs. 1,490</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('udionic Boss 2 Mobile Speaker 2.0', 1490)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0rWXAGdziW4qdhCPeVw2_2fEI4bkPfPXk0w&s">
+        <h3>T‑Dagger Another 2.0 Speaker Model: (another variant)</h3>
+        <div class="price">Rs. 2,350–3,000</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('T‑Dagger Another 2.0 Speaker Model: (another variant)', 23503000)">Buy Now</button></div>
+      </div>
+    </div>
+  </section>
+   <!-- ========== Buy Modal ========== -->
+  <div class="modal" id="buyModal" aria-hidden="true">
+    <div class="box" role="dialog" aria-modal="true">
+      <h3 id="buyTitle">Buy Product</h3>
+      <div id="buyInfo" style="opacity:.9;">Product — Rs. 0</div>
+      <div class="row" style="margin-top:12px;">
+        <input id="buyerName" placeholder="Your name" />
+        <input id="buyerPhone" placeholder="Phone or email" />
+      </div>
+      <div style="margin-top:12px;text-align:right;">
+        <button onclick="confirmBuy()" style="background:#0f2b46;color:#fff;padding:10px 14px;border-radius:8px;border:0;cursor:pointer;">Confirm & Pay</button>
+        <button onclick="closeBuy()" style="margin-left:8px;padding:10px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== Cart Modal ========== -->
+  <div class="modal" id="cartModal" aria-hidden="true">
+    <div class="box">
+      <h3>Your Cart</h3>
+      <div id="cartList" style="max-height:260px; overflow:auto; margin-top:12px;"></div>
+      <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center;">
+        <strong>Total: Rs. <span id="cartTotal">0</span></strong>
+        <div>
+          <button onclick="checkout()" style="background:#ff7a45;color:#fff;padding:8px 12px;border-radius:8px;border:0;cursor:pointer;">Checkout</button>
+          <button onclick="closeCart()" style="margin-left:8px;padding:8px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div>
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a>
+      <a href="laptops.html">Laptops</a>
+      <a href="mobiles.html">Mobiles</a>
+    </div>
+    <div>
+      <h3>Customer Service</h3>
+      <a href="#">Contact Us</a>
+      <a href="#">Shipping Policy</a>
+      <a href="#">Return Policy</a>
+      <a href="#">FAQ</a>
+    </div>
+    <div>
+      <h3>Follow Us</h3>
+      <a href="#">Facebook</a>
+      <a href="#">Instagram</a>
+      <a href="#">Twitter</a>
+      <a href="#">YouTube</a>
+    </div>
+  </footer>
+
+  <script src="audio.js"></script>
+</body>
+</html>

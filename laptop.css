@@ -1,0 +1,317 @@
+body {
+    margin:0;
+    font-family:
+    Arial, sans-serif;
+    background:#f9f9f9; 
+}
+header { 
+    background:#1e3d59;
+    padding:15px 30px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    color:#fff;
+}
+.logo { 
+    font-size:24px;
+    font-weight:bold;
+}
+nav a { 
+    color:#fff;
+    margin:0 10px;
+    text-decoration:none;
+}
+nav a:hover {
+    color:#ff6e40;
+}
+.intro{
+  text-align: center;
+}
+.banner { 
+    width:100%; 
+    height:250px; 
+    background:url('https://www.shutterstock.com/image-vector/set-mockup-realistic-devices-smartphone-260nw-1229073931.jpg') center/cover no-repeat; 
+    display:flex; 
+    align-items:center; 
+    justify-content:center; 
+    color:white; 
+    font-size:40px; 
+    font-weight:bold; 
+}
+
+.search {
+    display:flex; 
+    align-items:center; 
+    background:#fff; 
+    padding:4px; 
+    border-radius:8px; 
+    overflow:hidden;
+    min-width:260px; 
+    box-shadow:0 1px 3px rgba(0,0,0,0.08);
+}
+.search input { 
+    border:0; 
+    padding:8px 10px; 
+    outline:none; 
+    min-width:160px; 
+}
+.search button { background:#ff7a45; 
+    color:#fff; 
+    border:0; 
+    padding:8px 12px; 
+    cursor:pointer; 
+    border-radius:6px; 
+    font-weight:600; 
+}
+
+.section { 
+    max-width:1200px; 
+    margin:32px auto; 
+    padding:0 16px; 
+}
+.section h2 { 
+    margin:0 0 12px; 
+    font-size:22px; 
+    color:#0b2b44;
+}
+.products-grid {
+    display:grid; 
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap:18px;
+}
+.card {
+    background:#fff; 
+    border-radius:12px; 
+    padding:12px; 
+    text-align:center; 
+    box-shadow: 0 6px 18px rgba(6,20,30,0.06);
+    display:flex; 
+    flex-direction:column; 
+    gap:8px; 
+    min-height:310px;
+}
+.card img { 
+    width:70%; 
+    height:150px; 
+    object-fit:cover; 
+    border-radius:8px; 
+}
+.card h3 { 
+    margin:6px 0 0; 
+    font-size:16px; 
+    color:#123048; 
+}
+.price { 
+    font-weight:800; 
+    color:#1a9a6b; 
+    margin-top:6px; 
+    font-size:16px; 
+}
+.card .actions { 
+    margin-top:auto; 
+    display:flex;
+     gap:8px; 
+     justify-content:center; 
+}
+.btn-buy { 
+    background:#0f2b46; 
+    color:#fff; 
+    padding:8px 12px; 
+    border-radius:8px; 
+    border:0; cursor:pointer;
+}
+.btn-wish { 
+    background:transparent; 
+    border:1px solid #e6eef5; 
+    padding:8px 12px; 
+    border-radius:8px; 
+    cursor:pointer; 
+}
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+}
+.modal.open { display: flex; }
+.modal .box {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 400px;
+  width: 90%;
+}
+
+.brands img {
+  width: 180px;
+  gap: 10px;
+}
+footer { 
+    background:#1e3d59; 
+    color:white; 
+    padding:50px 30px; 
+    display:grid; 
+    grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); 
+    gap:30px; 
+}
+footer h3 { 
+    border-bottom:1px solid #ff6e40; 
+    padding-bottom:10px; 
+    margin-bottom:15px; 
+}
+footer a { 
+    color:#ddd; 
+    text-decoration:none; 
+    display:block; 
+    margin:5px 0; 
+}
+footer a:hover { 
+    color:#ff6e40; 
+}
+@media (max-width: 768px) {
+  nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background: #fff;
+    padding: 10px 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+
+  nav .logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+
+  nav ul {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  nav ul li {
+    list-style: none;
+    width: 100%;
+    margin: 6px 0;
+  }
+
+  nav ul li a {
+    display: block;
+    width: 100%;
+    padding: 8px 10px;
+    text-decoration: none;
+    color: #333;
+    border-radius: 6px;
+    transition: background 0.3s;
+  }
+
+  nav ul li a:hover {
+    background: #f0f0f0;
+  }
+  .cart {
+    align-self: flex-end;
+    margin-top: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .cart .count {
+    background: crimson;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    margin-left: 6px;
+  }
+  .product-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 15px;
+  }
+
+  .product-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 15px;
+    width: 100%;
+  }
+
+  .product-card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+
+  .product-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .product-card p {
+    font-size: 0.9rem;
+  }
+
+  .product-card button {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    background: #222;
+    color: white;
+  }
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+
+  .modal.open {
+    display: flex;
+  }
+
+  .modal .box {
+    width: 90%;
+    max-width: 350px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  .modal .box h2 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+  }
+
+  .modal .box button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+
+  h1, h2, h3 {
+    font-size: 1.2rem;
+  }
+
+  p, span, label {
+    font-size: 0.95rem;
+  }
+}
+
+
+
+
+

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laptops - ElectroMart</title>
+  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.3,3/firebase-auth.j"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-database.js"></script>
+  <link rel="stylesheet" href="laptop.css">
+</head>
+<body>
+  <header>
+    <div class="logo">ElectroMart</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="laptop.html">Laptops</a>
+      <a href="mobile.html">Mobiles</a>
+      <a href="audio.html">Audio</a>
+      <a href="appliances.html">Appliances</a>
+      <a href="cameras.html">Cameras</a>
+    </nav>
+    <div class="controls">
+      <div class="search" role="search" aria-label="Search products">
+        <input id="searchInput" type="text" placeholder="Search products, brands, categories..." aria-label="Search" />
+        <button id="searchBtn">Search</button>
+      </div>
+
+      <!-- 🛒 Cart Modal -->
+   <div class="cart" onclick="openCart()" title="View cart" style="cursor:pointer;">
+  🛒 Cart <span class="count" id="cartCount">0</span>
+</div>
+    
+<div id="cartModal" class="modal" aria-hidden="true">
+  <div class="modal-content">
+    <h3>Your Cart</h3>
+    <div id="cartList" class="cart-items"></div>
+    <hr>
+    <h4>Total: Rs. <span id="cartTotal">0</span></h4>
+    <div class="modal-buttons">
+      <button onclick="checkout()">Checkout</button>
+      <button onclick="closeCart()">Close</button>
+    </div>
+  </div>
+</div>
+
+    </div>
+  </header>
+
+  <section class="banner">Laptops Collection</section>
+
+  <section class="intro">
+    <p>Browse the latest smartphones from top brands. Whether you're into photography, gaming, or productivity, ElectroMart has the perfect mobile phone to suit your lifestyle.</p>
+  </section>
+
+
+<!-- ========== Featured / Trending Products ========== -->
+  <section class="section" id="products">
+    <h2>Featured Products</h2>
+    <div class="products-grid" id="featuredGrid">
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlh92C27j0OKMwj-BAU2ODG4QabG9SJbpiQg&s">
+        <h3>HP 15-FD0499NIA (Intel i5-1334U, 8 GB/512 GB) Laptop</h3>
+        <div class="price">Rs. 142,990</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('HP 15-FD0499NIA (Intel i5-1334U, 8 GB/512 GB)', 142990)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://hpstorerajkot.com/wp-content/uploads/c08510572_1_1_1.png">
+        <h3>HP 15-FD0336NIA (Intel i3-1315U, 4 GB/256 GB)</h3>
+        <div class="price">Rs. 99,000</div>
+        <div class="actions"><button class="btn-buy" onclick="saveOrder()"  onclick="openBuy('>HP 15-FD0336NIA (Intel i3-1315U, 4 GB/256 GB)</', 99000)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://megacomputer.pk/wp-content/uploads/2025/05/B3402FVA-1.webp">
+        <h3>ASUS ExpertBook 14 (Core i7 13th Gen, 16GB/512GB)</h3>
+        <div class="price">Rs. 209,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy(' ASUS ExpertBook 14 (Core i7 13th Gen, 16GB/512GB)', 209999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSF6M-mLqGOXxukz1s3pKqt9q_8jVQqLMbmzg&s">
+        <h3>ASUS Zenbook 14 UX3405CA (Core Ultra 7 255H, 16GB/512GB)</h3>
+        <div class="price">Rs. 274,999</div>
+        <div class="actions"><button class="btn-buy" onclick="saveOrder()"  onclick="openBuy('ASUS Zenbook 14 UX3405CA (Core Ultra 7 255H, 16GB/512GB)', 274999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-PjCns7xMxUF_lugo0GzUWHeoXOUaYTMkyw&s">
+        <h3>ASUS TUF GAMING F15-FX507VU (i7-13620H, 16GB/512GB, RTX 4050)</h3>
+        <div class="price">Rs. 319,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('ASUS TUF GAMING F15-FX507VU (i7-13620H, 16GB/512GB, RTX 4050) ', 319999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEZI_cVz0FUrhraM-uWWUhPEutw44qVbzxBA&s">
+        <h3>Acer Nitro V15 (13th Gen Core i7/16GB/512GB)</h3>
+        <div class="price">Rs. 260,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Acer Nitro V15 (13th Gen Core i7/16GB/512GB)', 260999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSe1uzFQO-SoywolPM_zmZUWOB5hRBRYi9hJA&s">
+        <h3>Acer Nitro V15 (i5-13420H, RTX 4050, 16GB/512GB)</h3>
+        <div class="price">Rs.247,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Acer Nitro V15 (i5-13420H, RTX 4050, 16GB/512GB)', 247999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://static.webx.pk/files/17888/Images/-hp--7-1-17888-0-300724110857753.jpg">
+        <h3>HP Spectre 14-EU0000 (Ultra 7, 32GB/2TB SSD)</h3>
+        <div class="price">Rs. 519,999</div>
+        <div class="actions"><button class="btn-buy" onclick="saveOrder()"  onclick="openBuy('HP Spectre 14-EU0000 (Ultra 7, 32GB/2TB SSD)', 519999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwBYDqIecvHGrfEtzD4VnptZU0t6wdwMogbg&s">
+        <h3>HP ProBook 450 G10 (i5 13th Gen, 8GB/512GB SSD)</h3>
+        <div class="price">Rs. 179,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('HP ProBook 450 G10 (i5 13th Gen, 8GB/512GB SSD)', 179999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://static3.webx.pk/files/78721/Images/Thumbnails-Large/asus-vivobook-s-14-k5406sa-pp075w-core-ultra-821-0-050625041-78721-0-230725123517853.webp">
+        <h3>ASUS Vivobook S 15 K5507QA-MA048W (Snapdragon X Plus X1P, 16GB/1TB)</h3>
+        <div class="price">Rs. 330,000</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('ASUS Vivobook S 15 K5507QA-MA048W (Snapdragon X Plus X1P, 16GB/1TB)', 330000)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://static.webx.pk/files/4012/Images/whatsapp-image-2024-10-16-at-1.39.51-pm-4012-0-050925114444367.webp">
+        <h3>ASUS Vivobook Pro 15 N6506MU (Intel Core Ultra 7-155H, 16GB/1TB, RTX 4050)</h3>
+        <div class="price">Rs. 361,000</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('ASUS Vivobook Pro 15 N6506MU (Intel Core Ultra 7-155H, 16GB/1TB, RTX 4050)', 361000)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSH2BmPp8nQdfrj3sjKSTJVoBFsBwJ_lCqm8w&s">
+        <h3>HP Notebook 15 250 G10 (i3-N305, 8GB/512GB)</h3>
+        <div class="price">Rs. 117,000</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('HP Notebook 15 250 G10 (i3-N305, 8GB/512GB)', 117000)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0ruE36a4odFAboCr_NzwHOQStHhjxqeoeWQ&s">
+        <h3>ASUS ExpertBook B3402FBA (i5-1235U, 8GB/512GB)</h3>
+        <div class="price">Rs. 169,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('ASUS ExpertBook B3402FBA (i5-1235U, 8GB/512GB)', 169999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://static.webx.pk/files/17888/Images/Thumbnails-Large/c08959352-17888-0-120725120936917.webp">
+        <h3>HP Notebook 15 (4th Gen, 8GB/256GB) – older entry-level model</h3>
+        <div class="price">Rs. 51,999</div>
+        <div class="actions"><button class="btn-buy" onclick="saveOrder()"  onclick="openBuy('HP Notebook 15 (4th Gen, 8GB/256GB) – older entry-level model', 51999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://dellshop.pk/wp-content/uploads/2021/10/Dell_pk.sku_3501-05-min.jpg">
+        <h3>Dell Inspiron 15 3501 (Intel Core i5-1135G7)</h3>
+        <div class="price">Rs. 114,999</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('Dell Inspiron 15 3501 (Intel Core i5-1135G7)', 114999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROQvN2h_KcWbUEZ0hH45ENOdZRM6tugflikA&s">
+        <h3>Lenovo IdeaPad Slim 3</h3>
+        <div class="price">Rs. 102,000</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy(' Lenovo IdeaPad Slim 3', 102000)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSF6M-mLqGOXxukz1s3pKqt9q_8jVQqLMbmzg&s">
+        <h3>HP Notebook 15 – FC0298AU</h3>
+        <div class="price">Rs. 129,900</div>
+        <div class="actions"><button class="btn-buy" onclick="saveOrder()"  onclick="openBuy('HP Notebook 15 – FC0298AU', 129900)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbgBuAeG2lxINU0o5l_Re4JPcQ5dU1BgzL0g&s">
+        <h3>HP 15S FD0109TU</h3>
+        <div class="price">Rs. 169,990</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('HP 15S FD0109TU', 169990)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRcdO68mRZeoIyMaUXf4hohD4Wjss4-qw4sg&s">
+        <h3>HP 15‑FD0532NIA</h3>
+        <div class="price">Rs. 106,000</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('HP 15‑FD0532NIA', 274999)">Buy Now</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://hp.widen.net/content/9xhwukot8k/webp/9xhwukot8k.png?dpi=72&color=ffffff00&w=270">
+        <h3>HP Pavilion 17.3″ FHD Laptop</h3>
+        <div class="price">Rs. 180,000</div>
+        <div class="actions"><button class="btn-buy" onclick="openBuy('HP Pavilion 17.3″ FHD Laptop', 180000)">Buy Now</button></div>
+      </div>
+    </div>
+  </section>
+<!-- ========== Buy Modal ========== -->
+  <div class="modal" id="buyModal" aria-hidden="true">
+    <div class="box" role="dialog" aria-modal="true">
+      <h3 id="buyTitle">Buy Product</h3>
+      <div id="buyInfo" style="opacity:.9;">Product — Rs. 0</div>
+      <div class="row" style="margin-top:12px;">
+        <input id="buyerName" placeholder="Your name" />
+        <input id="buyerPhone" placeholder="Phone or email" />
+      </div>
+      <div style="margin-top:12px;text-align:right;">
+        <button onclick="confirmBuy()" style="background:#0f2b46;color:#fff;padding:10px 14px;border-radius:8px;border:0;cursor:pointer;">Confirm & Pay</button>
+        <button onclick="closeBuy()" style="margin-left:8px;padding:10px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== Cart Modal ========== -->
+  <div class="modal" id="cartModal" aria-hidden="true">
+    <div class="box">
+      <h3>Your Cart</h3>
+      <div id="cartList" style="max-height:260px; overflow:auto; margin-top:12px;"></div>
+      <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center;">
+        <strong>Total: Rs. <span id="cartTotal">0</span></strong>
+        <div>
+          <button onclick="checkout()" style="background:#ff7a45;color:#fff;padding:8px 12px;border-radius:8px;border:0;cursor:pointer;">Checkout</button>
+          <button onclick="closeCart()" style="margin-left:8px;padding:8px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <footer>
+    <div>
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a>
+      <a href="laptops.html">Laptops</a>
+      <a href="mobiles.html">Mobiles</a>
+    </div>
+    <div>
+      <h3>Customer Service</h3>
+      <a href="#">Contact Us</a>
+      <a href="#">Shipping Policy</a>
+      <a href="#">Return Policy</a>
+      <a href="#">FAQ</a>
+    </div>
+    <div>
+      <h3>Follow Us</h3>
+      <a href="#">Facebook</a>
+      <a href="#">Instagram</a>
+      <a href="#">Twitter</a>
+      <a href="#">YouTube</a>
+    </div>
+  </footer>
+
+  <script src="laptop.js"></script>
+</body>
+</html>
